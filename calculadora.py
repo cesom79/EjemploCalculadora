@@ -1,63 +1,62 @@
-#Calculadora sencilla de dos numeros.
-#Operaciones básicas: suma, resta, multiplicación y division.
+# Calculadora sencilla de dos numeros.
+# Operaciones básicas: suma, resta, multiplicación y division.
 
 import tkinter as tk
 
+
 def calcular():
     try:
-        #get() lee lo que se escribe en los cuadros de la interfaz. Regresa el texto o su respectiva conversion
-        num1=float(entrada1.get())
-        num2=float(entrada2.get())
+        # get() lee lo que se escribe en los cuadros de la interfaz.
+        num1 = float(entrada1.get())
+        num2 = float(entrada2.get())
 
-        if opcion.get()== "1":
+        if opcion.get() == "1":
             resultado = num1 + num2
-        elif opcion.get()=="2":
+        elif opcion.get() == "2":
             resultado = num1 - num2
-        elif opcion.get()=="3":
-            resultado=num1 * num2
-        elif opcion.get()=="4":
-            resultado=num1 / num2
+        elif opcion.get() == "3":
+            resultado = num1 * num2
+        elif opcion.get() == "4":
+            resultado = num1 / num2
         else:
             etiqueta_resultado.config(text="Opcion no valida")
-            return #Termina la Funcion
+            return  # Termina la función
 
-        etiqueta_resultado.config(text= f"Resultado {resultado:.2f}") #:.(numero)f - Puede tener hasta dos decimales
+        etiqueta_resultado.config(text=f"Resultado {resultado:.2f}")
 
-    #Si se escribe en letras                 
+    # Si se escribe en letras o queda vacío
     except ValueError:
         etiqueta_resultado.config(text="Escribe solo numeros")
-    #Si se divide entre 0
+    # Si se divide entre 0
     except ZeroDivisionError:
         etiqueta_resultado.config(text="No se puede dividir entre cero")
 
-    #Ventana principal
-    ventana=tk.Tk()
-    ventana.title("Calculadora")
 
-    #Etiquetas y cuadros de texto
-    tk.Label(ventana, text="Primer número:").pack()
-    entrada1=tk.Entry()
-    entrada1.pack()
+# Ventana principal (fuera de la función calcular)
+ventana = tk.Tk()
+ventana.title("Calculadora")
 
-    tk.Label(ventana, text="Segundo número:").pack()
-    entrada2=tk.Entry()
-    entrada2.pack()
+# Etiquetas y cuadros de texto
+tk.Label(ventana, text="Primer número:").pack()
+entrada1 = tk.Entry(ventana)
+entrada1.pack()
 
-    #Menú de operaciones
-    #Los cuatro usan las mismas variables(opcion) por eso solo se marca uno
-    #Al marcar uno "Opcio" toma su value
-    opcion=tk.StringVar()
-    tk.Radiobutton(ventana, text="1. sumar", variable=opcion, value="1").pack()
-    tk.Radiobutton(ventana, text="2. restar", variable=opcion, value="2").pack()
-    tk.Radiobutton(ventana, text="3. multiplicar", variable=opcion, value="3").pack()
-    tk.Radiobutton(ventana, text="4. dividir", variable=opcion, value="4").pack()
+tk.Label(ventana, text="Segundo número:").pack()
+entrada2 = tk.Entry(ventana)
+entrada2.pack()
 
-    #Boton, command recibe el nombre de la función sin parentesis
-    tk.Button(ventana, text="Calcular", comand=calcular).pack()
+# Menú de operaciones
+opcion = tk.StringVar()
+tk.Radiobutton(ventana, text="1. sumar", variable=opcion, value="1").pack()
+tk.Radiobutton(ventana, text="2. restar", variable=opcion, value="2").pack()
+tk.Radiobutton(ventana, text="3. multiplicar", variable=opcion, value="3").pack()
+tk.Radiobutton(ventana, text="4. dividir", variable=opcion, value="4").pack()
 
-    #Etiqueta del resultado
-    etiqueta_resultado = tk.Label(ventana, text="Resultado:")
-    etiqueta_resultado.pack()
+# Botón (se usa 'command', no 'comand')
+tk.Button(ventana, text="Calcular", command=calcular).pack()
 
-    #
-    ventana.mainloop()
+# Etiqueta del resultado
+etiqueta_resultado = tk.Label(ventana, text="Resultado:")
+etiqueta_resultado.pack()
+
+ventana.mainloop()
